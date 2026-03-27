@@ -1,11 +1,9 @@
-const { test, expect } = require('@playwright/test');
-const { LoginPage } = require('../pages/loginPage');
+const { expect } = require('@playwright/test');
+const { baseTest } = require('../BaseTest');
 const tc = require('../Testdata/commondata.json')['TC-005'];
 
-test.describe(`Login Scenario: ${tc.id}`, () => {
-  test(tc.id + ' - ' + tc.description, async ({ page }) => {
-    const loginPage = new LoginPage(page);
-    await loginPage.navigate();
+baseTest.describe(`Login Scenario: ${tc.id}`, () => {
+  baseTest(tc.id + ' - ' + tc.description, async ({ loginPage }) => {
 
     if (tc.username || tc.password) {
       await loginPage.assertLoginButtonIsEnabled();

@@ -1,0 +1,66 @@
+{
+  "TC-001": {
+    "id": "TC-001",
+    "description": "Valid login (standard_user)",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expectInventory": true,
+    "expectedMessage": ""
+  },
+  "TC-002": {
+    "id": "TC-002",
+    "description": "Invalid password",
+    "username": "standard_user",
+    "password": "wrong_pw",
+    "expectInventory": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  },
+  "TC-003": {
+    "id": "TC-003",
+    "description": "Invalid username",
+    "username": "wrong_user",
+    "password": "secret_sauce",
+    "expectInventory": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  },
+  "TC-004": {
+    "id": "TC-004",
+    "description": "Empty username",
+    "username": "",
+    "password": "secret_sauce",
+    "expectInventory": false,
+    "expectedMessage": "Username is required"
+  },
+  "TC-005": {
+    "id": "TC-005",
+    "description": "Empty password",
+    "username": "standard_user",
+    "password": "",
+    "expectInventory": false,
+    "expectedMessage": "Password is required"
+  },
+  "TC-006": {
+    "id": "TC-006",
+    "description": "Both fields empty",
+    "username": "",
+    "password": "",
+    "expectInventory": false,
+    "expectedMessage": "Username is required"
+  },
+  "TC-007": {
+    "id": "TC-007",
+    "description": "SQL injection-like attempt in username",
+    "username": "' OR '1'='1",
+    "password": "secret_sauce",
+    "expectInventory": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  },
+  "TC-008": {
+    "id": "TC-008",
+    "description": "Login button enabled state check with valid credentials",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "expectInventory": true,
+    "expectedMessage": ""
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "sauce-demo-qa-framework",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test --headed",
+    "test:headed": "npx playwright test --headed",
+    "test:report": "npx playwright show-report Test_reports"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.2"
+  }
+}
